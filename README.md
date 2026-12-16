@@ -256,10 +256,10 @@ Contributions are warmly welcomed! Please read our [Contributing Guide](docs/dev
     <tbody>
         <tr>
             <td align="center">
-                <a href="https://github.com/moonshadow729">
-                    <img src="https://avatars.githubusercontent.com/u/268707224?v=4" width="100;" alt="moonshadow729"/>
+                <a href="https://github.com/cobaltnyx">
+                    <img src="https://avatars.githubusercontent.com/u/268707224?v=4" width="100;" alt="cobaltnyx"/>
                     <br />
-                    <sub><b>moonshadow</b></sub>
+                    <sub><b>Cobaltnyx</b></sub>
                 </a>
             </td>
             <td align="center">
