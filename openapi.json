@@ -69,19 +69,19 @@
                 "schema": {
                   "type": "object",
                   "properties": {
-                    "timestamp": {
+                    "mode": {
                       "type": "string"
                     },
-                    "uptime_seconds": {
+                    "version": {
                       "type": "string"
                     },
                     "status": {
                       "type": "string"
                     },
-                    "mode": {
+                    "uptime_seconds": {
                       "type": "string"
                     },
-                    "version": {
+                    "timestamp": {
                       "type": "string"
                     },
                     "service": {
@@ -116,155 +116,6 @@
         }
       }
     },
-    "/lyrics/": {
-      "get": {
-        "summary": "Lyrics",
-        "description": "Fetch lyrics with optional mood analysis and metadata",
-        "operationId": "lyrics_get",
-        "parameters": [
-          {
-            "name": "timestamp",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "pass",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "sequence",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "country",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "mood",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "word",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "language",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "translate",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "syllabus",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "song",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "metadata",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "fast",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "artist",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "romanize",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "timestamps",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "error": {
-                      "type": "string"
-                    },
-                    "status": {
-                      "type": "string"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "/": {
       "get": {
         "summary": "Home",
@@ -279,28 +130,28 @@
                 "schema": {
                   "type": "object",
                   "properties": {
-                    "timestamp": {
-                      "type": "string"
-                    },
-                    "fetchers": {
-                      "type": "string"
-                    },
-                    "api": {
-                      "type": "string"
-                    },
-                    "status": {
-                      "type": "string"
-                    },
                     "parameters": {
+                      "type": "string"
+                    },
+                    "endpoints": {
                       "type": "string"
                     },
                     "description": {
                       "type": "string"
                     },
+                    "api": {
+                      "type": "string"
+                    },
                     "version": {
                       "type": "string"
                     },
-                    "endpoints": {
+                    "status": {
+                      "type": "string"
+                    },
+                    "timestamp": {
+                      "type": "string"
+                    },
+                    "fetchers": {
                       "type": "string"
                     }
                   }
@@ -325,10 +176,10 @@
                 "schema": {
                   "type": "object",
                   "properties": {
-                    "error": {
+                    "status": {
                       "type": "string"
                     },
-                    "status": {
+                    "error": {
                       "type": "string"
                     }
                   }
@@ -360,295 +211,6 @@
         }
       }
     },
-    "/v2/lyrics": {
-      "get": {
-        "summary": "V2 Lyrics",
-        "description": "Lean v2 lyrics endpoint with ETag/304 and tier derivation.",
-        "operationId": "v2_lyrics_get",
-        "parameters": [
-          {
-            "name": "allow_lower",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "lang",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "translate",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "song",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "lite",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "fast",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "artist",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "romanize",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "tier",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "tier": {
-                      "type": "string"
-                    },
-                    "err": {
-                      "type": "string"
-                    },
-                    "allowed": {
-                      "type": "string"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/v2/capabilities": {
-      "get": {
-        "summary": "V2 Capabilities",
-        "description": "Describe what this instance supports.",
-        "operationId": "v2_capabilities_get",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": "Successful response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "providers": {
-                      "type": "string"
-                    },
-                    "ai": {
-                      "type": "string"
-                    },
-                    "tiers": {
-                      "type": "string"
-                    },
-                    "compression": {
-                      "type": "string"
-                    },
-                    "byok": {
-                      "type": "string"
-                    },
-                    "v": {
-                      "type": "string"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/v2/health": {
-      "get": {
-        "summary": "V2 Health",
-        "description": "Provider breaker/quota state, queue stats, and cache stats.",
-        "operationId": "v2_health_get",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": "Successful response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "providers": {
-                      "type": "string"
-                    },
-                    "cache": {
-                      "type": "string"
-                    },
-                    "timestamp": {
-                      "type": "string"
-                    },
-                    "status": {
-                      "type": "string"
-                    },
-                    "v": {
-                      "type": "string"
-                    },
-                    "negative_cache": {
-                      "type": "string"
-                    },
-                    "singleflight": {
-                      "type": "string"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/metadata/": {
-      "get": {
-        "summary": "Metadata",
-        "description": "Get song metadata only (without lyrics)",
-        "operationId": "metadata_get",
-        "parameters": [
-          {
-            "name": "song",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "artist",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "error": {
-                      "type": "string"
-                    },
-                    "status": {
-                      "type": "string"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/suggestion": {
-      "get": {
-        "summary": "Suggestion",
-        "description": "Search MusicBrainz for songs matching a query and return title + artist",
-        "operationId": "suggestion_get",
-        "parameters": [
-          {
-            "name": "q",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "status": {
-                      "type": "string"
-                    },
-                    "total": {
-                      "type": "string"
-                    },
-                    "results": {
-                      "type": "string"
-                    },
-                    "limit": {
-                      "type": "string"
-                    },
-                    "error": {
-                      "type": "string"
-                    },
-                    "query": {
-                      "type": "string"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "/cache/stats": {
       "get": {
         "summary": "Route Cache Stats",
@@ -663,10 +225,10 @@
                 "schema": {
                   "type": "object",
                   "properties": {
-                    "error": {
+                    "status": {
                       "type": "string"
                     },
-                    "status": {
+                    "error": {
                       "type": "string"
                     }
                   }
@@ -700,13 +262,13 @@
                 "schema": {
                   "type": "object",
                   "properties": {
-                    "error": {
+                    "details": {
                       "type": "string"
                     },
                     "status": {
                       "type": "string"
                     },
-                    "details": {
+                    "error": {
                       "type": "string"
                     }
                   }
@@ -743,13 +305,13 @@
                     "pool_size": {
                       "type": "string"
                     },
+                    "status": {
+                      "type": "string"
+                    },
                     "message": {
                       "type": "string"
                     },
                     "error": {
-                      "type": "string"
-                    },
-                    "status": {
                       "type": "string"
                     }
                   }
@@ -786,13 +348,13 @@
                     "pool_size": {
                       "type": "string"
                     },
+                    "status": {
+                      "type": "string"
+                    },
                     "message": {
                       "type": "string"
                     },
                     "error": {
-                      "type": "string"
-                    },
-                    "status": {
                       "type": "string"
                     }
                   }
@@ -827,13 +389,13 @@
                     "pool_size": {
                       "type": "string"
                     },
+                    "status": {
+                      "type": "string"
+                    },
                     "message": {
                       "type": "string"
                     },
                     "error": {
-                      "type": "string"
-                    },
-                    "status": {
                       "type": "string"
                     }
                   }
@@ -889,13 +451,13 @@
                 "schema": {
                   "type": "object",
                   "properties": {
-                    "message": {
-                      "type": "string"
-                    },
                     "pool_size": {
                       "type": "string"
                     },
                     "status": {
+                      "type": "string"
+                    },
+                    "message": {
                       "type": "string"
                     }
                   }
@@ -920,16 +482,16 @@
                 "schema": {
                   "type": "object",
                   "properties": {
-                    "timestamp": {
-                      "type": "string"
-                    },
-                    "error": {
-                      "type": "string"
-                    },
                     "status": {
                       "type": "string"
                     },
                     "config": {
+                      "type": "string"
+                    },
+                    "timestamp": {
+                      "type": "string"
+                    },
+                    "error": {
                       "type": "string"
                     }
                   }
@@ -954,19 +516,168 @@
                 "schema": {
                   "type": "object",
                   "properties": {
-                    "timestamp": {
+                    "error": {
                       "type": "string"
                     },
                     "status": {
                       "type": "string"
                     },
-                    "error": {
-                      "type": "string"
-                    },
                     "message": {
                       "type": "string"
                     },
+                    "timestamp": {
+                      "type": "string"
+                    },
                     "config": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/lyrics/": {
+      "get": {
+        "summary": "Lyrics",
+        "description": "Fetch lyrics with optional mood analysis and metadata",
+        "operationId": "lyrics_get",
+        "parameters": [
+          {
+            "name": "timestamps",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "metadata",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "romanize",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "translate",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "syllabus",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "language",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fast",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "country",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "timestamp",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "pass",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "word",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "mood",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "artist",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "song",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sequence",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string"
+                    },
+                    "error": {
                       "type": "string"
                     }
                   }
@@ -1000,13 +711,13 @@
                 "schema": {
                   "type": "object",
                   "properties": {
-                    "results": {
+                    "status": {
                       "type": "string"
                     },
                     "error": {
                       "type": "string"
                     },
-                    "status": {
+                    "results": {
                       "type": "string"
                     }
                   }
@@ -1040,13 +751,302 @@
                 "schema": {
                   "type": "object",
                   "properties": {
+                    "status": {
+                      "type": "string"
+                    },
+                    "error": {
+                      "type": "string"
+                    },
                     "data": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v2/lyrics": {
+      "get": {
+        "summary": "V2 Lyrics",
+        "description": "Lean v2 lyrics endpoint with ETag/304 and tier derivation.",
+        "operationId": "v2_lyrics_get",
+        "parameters": [
+          {
+            "name": "fields",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "lite",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "romanize",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "translate",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tier",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fast",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "allow_lower",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "lang",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "artist",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "song",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "tier": {
+                      "type": "string"
+                    },
+                    "allowed": {
+                      "type": "string"
+                    },
+                    "err": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v2/capabilities": {
+      "get": {
+        "summary": "V2 Capabilities",
+        "description": "Describe what this instance supports.",
+        "operationId": "v2_capabilities_get",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "compression": {
+                      "type": "string"
+                    },
+                    "byok": {
+                      "type": "string"
+                    },
+                    "v": {
+                      "type": "string"
+                    },
+                    "providers": {
+                      "type": "string"
+                    },
+                    "ai": {
+                      "type": "string"
+                    },
+                    "tiers": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v2/health": {
+      "get": {
+        "summary": "V2 Health",
+        "description": "Provider breaker/quota state, queue stats, and cache stats.",
+        "operationId": "v2_health_get",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "singleflight": {
+                      "type": "string"
+                    },
+                    "negative_cache": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "string"
+                    },
+                    "v": {
+                      "type": "string"
+                    },
+                    "timestamp": {
+                      "type": "string"
+                    },
+                    "providers": {
+                      "type": "string"
+                    },
+                    "cache": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/metadata/": {
+      "get": {
+        "summary": "Metadata",
+        "description": "Get song metadata only (without lyrics)",
+        "operationId": "metadata_get",
+        "parameters": [
+          {
+            "name": "artist",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "song",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string"
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/suggestion": {
+      "get": {
+        "summary": "Suggestion",
+        "description": "Search MusicBrainz for songs matching a query and return title + artist",
+        "operationId": "suggestion_get",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "query": {
                       "type": "string"
                     },
                     "error": {
                       "type": "string"
                     },
                     "status": {
+                      "type": "string"
+                    },
+                    "results": {
+                      "type": "string"
+                    },
+                    "limit": {
+                      "type": "string"
+                    },
+                    "total": {
                       "type": "string"
                     }
                   }
@@ -1088,13 +1088,13 @@
                 "schema": {
                   "type": "object",
                   "properties": {
-                    "data": {
+                    "status": {
                       "type": "string"
                     },
                     "error": {
                       "type": "string"
                     },
-                    "status": {
+                    "data": {
                       "type": "string"
                     }
                   }
@@ -1112,7 +1112,7 @@
         "operationId": "top_queries_get",
         "parameters": [
           {
-            "name": "days",
+            "name": "country",
             "in": "query",
             "required": false,
             "schema": {
@@ -1120,7 +1120,7 @@
             }
           },
           {
-            "name": "country",
+            "name": "days",
             "in": "query",
             "required": false,
             "schema": {
@@ -1136,13 +1136,13 @@
                 "schema": {
                   "type": "object",
                   "properties": {
-                    "data": {
+                    "status": {
                       "type": "string"
                     },
                     "error": {
                       "type": "string"
                     },
-                    "status": {
+                    "data": {
                       "type": "string"
                     }
                   }
@@ -1167,13 +1167,13 @@
                 "schema": {
                   "type": "object",
                   "properties": {
-                    "data": {
+                    "status": {
                       "type": "string"
                     },
                     "error": {
                       "type": "string"
                     },
-                    "status": {
+                    "data": {
                       "type": "string"
                     }
                   }
@@ -1207,13 +1207,13 @@
                 "schema": {
                   "type": "object",
                   "properties": {
-                    "data": {
+                    "status": {
                       "type": "string"
                     },
                     "error": {
                       "type": "string"
                     },
-                    "status": {
+                    "data": {
                       "type": "string"
                     }
                   }
@@ -1247,13 +1247,13 @@
                 "schema": {
                   "type": "object",
                   "properties": {
-                    "data": {
+                    "status": {
                       "type": "string"
                     },
                     "error": {
                       "type": "string"
                     },
-                    "status": {
+                    "data": {
                       "type": "string"
                     }
                   }
