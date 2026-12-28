@@ -30,7 +30,7 @@ limits==5.8.0                # backend for Flask-Limiter
 python-dotenv==1.2.4         # load .env in development
 
 # ── Lyrics sources ───────────────────────────────────────────
-ytmusicapi==1.12.4           # YouTube Music (no auth required)
+ytmusicapi==1.12.5           # YouTube Music (no auth required)
 yt-dlp>=2026.12.12             # YouTube fallback / audio info + subtitle extraction
 youtube-transcript-api==1.2.6 # YouTube caption/transcript fetcher (Layer 2 of YouTube source)
 syncedlyrics==1.0.1          # Synced LRC lyrics: NetEase, Megalobiz, Musixmatch providers
